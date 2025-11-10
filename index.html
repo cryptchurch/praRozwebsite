@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PraRoz | Web Design & Development</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Firebase SDKs -->
+<script type="module">
+  // Import the Firebase SDKs
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } 
+    from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+  // Your Firebase config (paste yours here 👇)
+   const firebaseConfig = {
+  apiKey: "AIzaSyAVs1H24hryVulo24OyWsAc-_5d_a7QYnU",
+  authDomain: "prarozwebsite.firebaseapp.com",
+  projectId: "prarozwebsite",
+  storageBucket: "prarozwebsite.firebasestorage.app",
+  messagingSenderId: "309099045409",
+  appId: "1:309099045409:web:5f5efa0ff2750b2f357960",
+  measurementId: "G-85P0VRLR75"
+};
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  // Form handling
+  document.addEventListener("DOMContentLoaded", () => {
+    const form = document.querySelector(".login-box form");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = form.querySelector('input[type="email"]').value;
+      const password = form.querySelector('input[type="password"]').value;
+
+      try {
+        // Try login first
+        await signInWithEmailAndPassword(auth, email, password);
+        alert("✅ Logged in successfully!");
+      } catch (error) {
+        // If login fails, try to sign up instead
+        try {
+          await createUserWithEmailAndPassword(auth, email, password);
+          alert("🎉 Account created successfully!");
+        } catch (err) {
+          alert("❌ Error: " + err.message);
+        }
+      }
+
+      form.reset();
+    });
+  });
+</script>
+
+  </head>
+  <body>
+    <header>
+      <div class="logo">Pra<span>Roz</span></div>
+
+
+       <div class="menu-toggle" aria-label="Toggle navigation" role="button" tabindex="0">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+
+      <nav>
+        <ul>
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#service">Service</a></li>
+          <li><a href="#design">Design</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+      <div class="search-box">
+        <input type="text" placeholder="Search..." />
+        <button>Search</button>
+      </div>
+      </nav>
+    </header>
+   <main>
+
+
+     <!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1>Welcome to <span>MySite</span></h1>
+      <p>Your gateway to the best web experiences crafted with creativity and purpose.</p>
+      <a href="#" class="btn">Get Started</a>
+    </div>
+    <div class="login-box">
+      <h2>Login</h2>
+      <form>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+      <p class="signup-text">Don't have an account? <a href="#">Sign Up</a></p>
+      <div class="social-login">
+        <div class="icons">
+          <ion-icon name="logo-facebook"></ion-icon>
+          <ion-icon name="logo-twitter"></ion-icon>
+          <ion-icon name="logo-google"></ion-icon>
+          <ion-icon name="logo-instagram"></ion-icon>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+ <section class="about" id="about">
+  <div class="about-content fade-left">
+    <h2>About <span>Us</span></h2>
+    <p>
+      We are a passionate team dedicated to creating elegant and responsive web designs that
+      combine creativity with technology. Our goal is to deliver experiences that inspire and
+      connect people across the digital world.
+    </p>
+    <a href="#" class="btn">Learn More</a>
+  </div>
+
+  <div class="about-img fade-right">
+    <img src="2.jpg" alt="About us image">
+  </div>
+</section>
+
+<!-- ===== SERVICE SECTION ===== -->
+<section class="services" id="service">
+  <h2 class="section-title fade-up">Our <span>Services</span></h2>
+
+  <div class="service-container">
+    <div class="service-box fade-up">
+      <ion-icon name="brush-outline"></ion-icon>
+      <h3>Web Design</h3>
+      <p>
+        Crafting beautiful, modern, and responsive website layouts that
+        captivate users and elevate brands.
+      </p>
+      <a href="#" class="btn">Learn More</a>
+    </div>
+
+    <div class="service-box fade-up">
+      <ion-icon name="code-slash-outline"></ion-icon>
+      <h3>Web Development</h3>
+      <p>
+        Building fast, interactive, and secure web applications using the latest
+        technologies and frameworks.
+      </p>
+      <a href="#" class="btn">Learn More</a>
+    </div>
+
+    <div class="service-box fade-up">
+      <ion-icon name="analytics-outline"></ion-icon>
+      <h3>SEO & Marketing</h3>
+      <p>
+        Optimizing websites for performance, visibility, and conversions to help
+        your business grow online.
+      </p>
+      <a href="#" class="btn">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DESIGN SECTION ===== -->
+<section class="design" id="design">
+  <div class="design-content fade-left">
+    <h2>Creative <span>Designs</span></h2>
+    <p>
+      Our design philosophy combines simplicity, elegance, and usability. We create digital
+      experiences that not only look beautiful but also engage and inspire your audience.
+    </p>
+    <ul>
+      <li><ion-icon name="color-palette-outline"></ion-icon> UI/UX Design</li>
+      <li><ion-icon name="image-outline"></ion-icon> Graphic Design</li>
+      <li><ion-icon name="desktop-outline"></ion-icon> Responsive Web Design</li>
+    </ul>
+    <a href="#" class="btn">See Our Work</a>
+  </div>
+
+  <div class="design-img fade-right">
+    <img src="3.jpg" alt="Creative design image">
+  </div>
+</section>
+
+<section id="contact" class="contact fade-up">
+  <div class="contact-content">
+    <h2>Contact <span>Us</span></h2>
+    <p>
+      Have a project in mind or want to collaborate? Reach out and let’s bring your vision to life.
+    </p>
+
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+
+    <div class="contact-icons">
+      <a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
+      <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+      <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+      <a href="#"><ion-icon name="logo-linkedin"></ion-icon></a>
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer fade-up">
+  <div class="footer-content">
+    <div class="footer-logo">
+      <h2>Pra<span>Roz</span></h2>
+      <p>Building creative and responsive websites with passion and precision.</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#service">Services</a></li>
+        <li><a href="#design">Design</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-social">
+      <h3>Follow Us</h3>
+      <div class="icons">
+        <a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
+        <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+        <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+        <a href="#"><ion-icon name="logo-google"></ion-icon></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 PraRoz. All rights reserved.</p>
+  </div>
+</footer>
+
+
+
+
+
+
+
+     <!-- example extra sections so nav works
+    <section id="about" style="padding:120px 6%; min-height:60vh;">About section (placeholder)</section>
+    <section id="service" style="padding:120px 6%; min-height:60vh;">Services (placeholder)</section>
+    <section id="contact" style="padding:120px 6%; min-height:60vh;">Contact (placeholder)</section> -->
+  </main>
+
+
+    <script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons.js"></script>
+
+
+     <!-- JS for hamburger -->
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('nav ul');
+
+    function toggleMenu() {
+      navLinks.classList.toggle('active');
+      menuToggle.classList.toggle('open');
+    }
+
+    menuToggle.addEventListener('click', toggleMenu);
+    menuToggle.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') toggleMenu(); });
+
+    // close mobile menu on link click (nice UX)
+    document.querySelectorAll('nav ul li a').forEach(a => {
+      a.addEventListener('click', () => {
+        if (navLinks.classList.contains('active')) {
+          navLinks.classList.remove('active');
+          menuToggle.classList.remove('open');
+        }
+      });
+    });
+</script>
+
+ <script>
+  // Select all elements that should animate on scroll
+  const fadeEls = document.querySelectorAll('.fade-left, .fade-right, .fade-up');
+
+  function revealOnScroll() {
+    const triggerBottom = window.innerHeight * 0.85;
+
+    fadeEls.forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if (top < triggerBottom) el.classList.add('show');
+    });
+  }
+
+  // Run on load and on scroll
+  window.addEventListener('scroll', revealOnScroll);
+  window.addEventListener('load', revealOnScroll);
+</script>
+
+<script>
+  const fadeElements = document.querySelectorAll('.fade-up');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationDelay = "0.2s";
+        entry.target.classList.add('animate');
+        entry.target.style.opacity = "1";
+        entry.target.style.transform = "translateY(0)";
+      }
+    });
+  }, { threshold: 0.2 });
+
+  fadeElements.forEach(el => observer.observe(el));
+</script>
+
+
+
+
+  </body>
+</html>
